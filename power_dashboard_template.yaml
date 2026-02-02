@@ -1,0 +1,119 @@
+title: Power Dashboard
+views:
+  - title: Daily Power Usage
+    path: power-usage
+    icon: mdi:lightning-bolt
+    cards:
+      # Header
+      - type: markdown
+        content: |
+          # Daily Power Usage Dashboard
+          Monitor your home's energy consumption in real-time
+
+      # Energy Usage Today - Main Gauge
+      # Replace 'sensor.daily_energy' with your actual energy sensor
+      - type: gauge
+        entity: sensor.daily_energy
+        name: Energy Today
+        unit: kWh
+        min: 0
+        max: 50
+        severity:
+          green: 0
+          yellow: 25
+          red: 40
+
+      # Current Power Draw
+      # Replace with your power sensor
+      - type: gauge
+        entity: sensor.current_power
+        name: Current Power
+        unit: W
+        min: 0
+        max: 5000
+        severity:
+          green: 0
+          yellow: 2000
+          red: 4000
+
+      # Horizontal stack for quick stats
+      - type: horizontal-stack
+        cards:
+          - type: entity
+            entity: sensor.daily_energy
+            name: Today
+            icon: mdi:calendar-today
+          - type: entity
+            entity: sensor.weekly_energy
+            name: This Week
+            icon: mdi:calendar-week
+          - type: entity
+            entity: sensor.monthly_energy
+            name: This Month
+            icon: mdi:calendar-month
+
+      # Power consumption by device/area
+      - type: entities
+        title: Power by Device
+        show_header_toggle: false
+        entities:
+          # Replace these with your actual sensor entity IDs
+          - entity: sensor.living_room_power
+            name: Living Room
+            icon: mdi:sofa
+          - entity: sensor.kitchen_power
+            name: Kitchen
+            icon: mdi:stove
+          - entity: sensor.bedroom_power
+            name: Bedroom
+            icon: mdi:bed
+          - entity: sensor.office_power
+            name: Office
+            icon: mdi:desk
+          - entity: sensor.hvac_power
+            name: HVAC
+            icon: mdi:air-conditioner
+
+      # 24-hour power history graph
+      - type: history-graph
+        title: Power Usage (24 Hours)
+        hours_to_show: 24
+        refresh_interval: 60
+        entities:
+          - entity: sensor.current_power
+            name: Total Power
+
+      # Energy statistics over the week
+      - type: statistics-graph
+        title: Daily Energy (Last 7 Days)
+        entities:
+          - sensor.daily_energy
+        stat_types:
+          - mean
+          - min
+          - max
+        days_to_show: 7
+        period: day
+
+      # Energy distribution (requires energy dashboard setup)
+      - type: energy-distribution
+        title: Energy Flow
+        link_dashboard: true
+
+      # Cost estimation card (if you have cost sensors)
+      - type: entities
+        title: Cost Estimates
+        entities:
+          - entity: sensor.energy_cost_today
+            name: Today's Cost
+            icon: mdi:currency-usd
+          - entity: sensor.energy_cost_month
+            name: Monthly Cost
+            icon: mdi:cash-multiple
+
+      # Peak usage times
+      - type: history-graph
+        title: Peak Usage Analysis
+        hours_to_show: 168
+        entities:
+          - entity: sensor.current_power
